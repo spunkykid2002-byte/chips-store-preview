@@ -5748,7 +5748,8 @@ window.TCS_tee = (function () {
     replace: function (u) { go(u, true); }, assign: function (u) { go(u); }, reload: function () { open(st, true); }, toString: function () { return this.href; }
   };
   var hist = { replaceState: function (a, b, u) { var s = resolve(String(u).replace(/^\//, '')); if (s) { st = s; address(true); } }, pushState: function (a, b, u) { this.replaceState(a, b, u); } };
-  var nav = { share: undefined, clipboard: navigator.clipboard, language: navigator.language, languages: navigator.languages, userAgent: navigator.userAgent, maxTouchPoints: navigator.maxTouchPoints };
+  // vibrate is passed through so Android phones get the site's haptics; without it the pages take every phone for an iPhone.
+  var nav = { share: undefined, vibrate: navigator.vibrate ? function (p) { return navigator.vibrate(p); } : undefined, clipboard: navigator.clipboard, language: navigator.language, languages: navigator.languages, userAgent: navigator.userAgent, maxTouchPoints: navigator.maxTouchPoints };
   // The page scripts' own handlers get the click first, so a link they handle themselves is left alone.
   win.add.call(window, 'click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]');
