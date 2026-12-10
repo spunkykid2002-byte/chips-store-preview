@@ -8667,7 +8667,11 @@ TCS.mountSizeGuide(document.getElementById('help-sg'), { size: TCS.store('tcs-si
     var s = parse(n); if (!s) return;
     if (s.page === st.page && s.search === st.search) { st = s; shown = n; window.dispatchEvent(new HashChangeEvent('hashchange')); if (st.page !== 'shop') window.scrollTo(0, 0); } else open(s, true);
   });
-  open(parse(window.location.hash.slice(1)) || parse('home'), true);
+  // On the public website, ?internal=1 (internal tools) and ?variant=a|b in the real address reach the first page, which saves them in this browser.
+  var first = parse(window.location.hash.slice(1)) || parse('home'), real = new URLSearchParams(window.location.search), fq = new URLSearchParams(first.search);
+  ['internal', 'variant', 'ab'].forEach(function (k) { if (real.has(k)) fq.set(k, real.get(k)); });
+  first.search = fq.toString() ? '?' + fq.toString() : '';
+  open(first, true);
 })();
 </script>
 </body>
