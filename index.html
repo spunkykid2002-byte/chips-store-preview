@@ -1071,8 +1071,9 @@ body.cmp-on:not(.locked):not(:has(dialog[open])) .toast { bottom: calc(20px + 64
 /* Shop: on wide screens the sidebar owns filtering; the vibe chips are the phone's quick filter only. */
 @media (min-width: 861px) { .vibe-chips { display: none; } }
 
-/* Site B: Electric Yellow Dynamic Gradients & Liquid Chrome + Dynamic, Responsive Action Buttons.
-   All Site B rules are scoped to html[data-variant="b"] so Site A remains unchanged. */
+/* Site B: "Shop Sign". Site A plus the 2026-12-10 brand-kit review (see brand-kit-b/).
+   Every visual rule is scoped to html[data-variant="b"] so Site A stays unchanged.
+   The A/B switcher and dock styles at the top are shared tooling. */
 
 :root {
   --in-oklab: ;
@@ -1085,6 +1086,24 @@ body.cmp-on:not(.locked):not(:has(dialog[open])) .toast { bottom: calc(20px + 64
   }
 }
 
+/* Site B fonts. Declared for everyone, downloaded only when a Site B rule uses them,
+   and only for the scripts on the page (unicode-range). All SIL Open Font Licence 1.1. */
+@font-face { font-family: "Anek Bangla"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("assets/fonts/anek-bangla-bengali.woff2") format("woff2"); unicode-range: U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1, U+11DF0-11DF1; }
+@font-face { font-family: "Anek Devanagari"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("assets/fonts/anek-devanagari-devanagari.woff2") format("woff2"); unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A; }
+@font-face { font-family: "Anek Gujarati"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("assets/fonts/anek-gujarati-gujarati.woff2") format("woff2"); unicode-range: U+0951-0952, U+0964-0965, U+0A80-0AFF, U+200C-200D, U+20B9, U+25CC, U+A830-A839; }
+@font-face { font-family: "Anek Gurmukhi"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("assets/fonts/anek-gurmukhi-gurmukhi.woff2") format("woff2"); unicode-range: U+0951-0952, U+0964-0965, U+0A01-0A76, U+200C-200D, U+20B9, U+25CC, U+262C, U+A830-A839; }
+@font-face { font-family: "Anek Kannada"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("assets/fonts/anek-kannada-kannada.woff2") format("woff2"); unicode-range: U+0951-0952, U+0964-0965, U+0B83, U+0C80-0CF3, U+1CD0, U+1CD2-1CD3, U+1CDA, U+1CF2, U+1CF4, U+200C-200D, U+20B9, U+25CC, U+A830-A835; }
+@font-face { font-family: "Anek Malayalam"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("assets/fonts/anek-malayalam-malayalam.woff2") format("woff2"); unicode-range: U+0307, U+0323, U+0951-0952, U+0964-0965, U+0B83, U+0D00-0D7F, U+1CDA, U+1CF2, U+200C-200D, U+20B9, U+25CC, U+A830-A832; }
+@font-face { font-family: "Anek Tamil"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("assets/fonts/anek-tamil-tamil.woff2") format("woff2"); unicode-range: U+0964-0965, U+0B82-0BFA, U+200C-200D, U+20B9, U+25CC; }
+@font-face { font-family: "Anek Telugu"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("assets/fonts/anek-telugu-telugu.woff2") format("woff2"); unicode-range: U+0951-0952, U+0964-0965, U+0B83, U+0C00-0C7F, U+1CD5-1CD6, U+1CD8, U+1CDA, U+1CF2, U+200C-200D, U+25CC; }
+@font-face { font-family: "Fraunces"; font-style: normal; font-weight: 400 800; font-display: swap; src: url("assets/fonts/fraunces-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Fraunces"; font-style: normal; font-weight: 400 800; font-display: swap; src: url("assets/fonts/fraunces-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("assets/fonts/jetbrains-mono-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("assets/fonts/jetbrains-mono-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Noto Sans Devanagari"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("assets/fonts/noto-sans-devanagari-devanagari.woff2") format("woff2"); unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A; }
+@font-face { font-family: "Anek Odia"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("assets/fonts/anek-odia-oriya.woff2") format("woff2"); unicode-range: U+0951-0952, U+0964-0965, U+0B01-0B77, U+1CDA, U+1CF2, U+200C-200D, U+20B9, U+25CC; }
+
+/* ---------------------------------------------------------------- A/B Header Toggle Switch & Switcher Dock */
 /* ---------------------------------------------------------------- A/B Header Toggle Switch & Switcher Dock */
 .ab-switch {
   position: relative;
@@ -1148,22 +1167,6 @@ body.cmp-on:not(.locked):not(:has(dialog[open])) .toast { bottom: calc(20px + 64
   transform: translateX(12px);
   background: #101218;
 }
-html[data-variant="b"] .ab-switch {
-  background: linear-gradient(155deg var(--in-oklab), rgba(255, 255, 255, .94), rgba(255, 246, 179, .86));
-  border-color: rgba(17, 19, 24, .22);
-  box-shadow: 0 4px 14px -4px rgba(234, 179, 8, .42), inset 0 1px 0 #ffffff;
-}
-html[data-variant="b"] .ab-switch[data-active="b"] .ab-sw-lbl[data-sw="b"] {
-  color: #101218;
-}
-html[data-variant="b"][data-theme="dark"] .ab-switch {
-  background: linear-gradient(155deg var(--in-oklab), rgba(36, 34, 20, .94), rgba(18, 20, 28, .92));
-  border-color: rgba(255, 230, 0, .42);
-  box-shadow: 0 4px 16px -4px rgba(255, 230, 0, .22), inset 0 1px 0 rgba(255, 248, 180, .18);
-}
-html[data-variant="b"][data-theme="dark"] .ab-switch[data-active="b"] .ab-sw-lbl[data-sw="b"] {
-  color: #ffe600;
-}
 @media (max-width: 420px) {
   .ab-switch { padding: 0 6px; gap: 4px; margin-right: 2px; }
   .ab-sw-track { width: 26px; }
@@ -1195,15 +1198,6 @@ html[data-variant="b"][data-theme="dark"] .ab-switch[data-active="b"] .ab-sw-lbl
   color: #f3f4f6;
   border-color: rgba(255, 230, 0, .25);
   box-shadow: 0 10px 28px -6px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .14);
-}
-html[data-variant="b"] .ab-dock {
-  background: linear-gradient(145deg var(--in-oklab), rgba(255, 255, 255, .94), rgba(255, 247, 194, .9));
-  border-color: rgba(255, 255, 255, .95);
-  box-shadow: 0 12px 30px -8px rgba(217, 165, 0, .34), inset 0 1px 0 rgba(255, 255, 255, .98);
-}
-html[data-variant="b"][data-theme="dark"] .ab-dock {
-  background: linear-gradient(145deg var(--in-oklab), rgba(32, 30, 18, .94), rgba(16, 18, 24, .94));
-  border-color: rgba(255, 230, 0, .36);
 }
 body:has(.compare-tray.show) .ab-dock {
   bottom: calc(74px + var(--tabbar-h) + var(--sticky-h) + env(safe-area-inset-bottom, 0px));
@@ -1240,47 +1234,12 @@ body:has(.compare-tray.show) .ab-dock {
   color: var(--on-action);
   box-shadow: 0 2px 8px -2px rgba(15, 23, 42, .35);
 }
-html[data-variant="b"] .ab-opt[aria-pressed="true"] {
-  background: linear-gradient(125deg var(--in-oklab), #ffe600, #ffc800);
-  color: #0f1218;
-  box-shadow: 0 4px 12px -3px rgba(234, 179, 8, .55), inset 0 1px 0 rgba(255, 255, 255, .75);
-}
 .ab-min { width: 32px; padding: 0; font-size: 16px; color: var(--muted-ink); }
 .ab-expand { display: none; gap: 5px; padding: 0 14px; min-height: 40px; }
 .ab-dock[data-collapsed="1"] .ab-expanded { display: none; }
 .ab-dock[data-collapsed="1"] .ab-expand { display: inline-flex; }
 .ab-more-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .ab-more-row .btn[aria-pressed="true"] { background: var(--action); color: var(--on-action); box-shadow: none; }
-html[data-variant="b"] .ab-more-row .btn[aria-pressed="true"] {
-  background: var(--b-btn-volt-bg);
-  color: var(--b-on-volt);
-  box-shadow: 0 6px 16px -4px rgba(234, 179, 8, .55), inset 0 1px 0 rgba(255, 255, 255, .75);
-}
-html[data-variant="b"] .threshold .count-me .btn {
-  background: var(--b-btn-ghost-bg);
-  color: var(--ink);
-  box-shadow:
-    0 4px 14px -6px rgba(17, 19, 24, .18),
-    inset 0 0 0 1px var(--outline),
-    inset 0 1px 0 var(--b-chrome-rim);
-}
-html[data-variant="b"] .compare-tray .btn-ghost {
-  background: transparent;
-  color: var(--snack-action);
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  box-shadow: none;
-}
-@media (hover: hover) and (pointer: fine) {
-  html[data-variant="b"] .compare-tray .btn-ghost:hover {
-    background: rgba(255, 230, 0, .18);
-    box-shadow: none;
-  }
-  html[data-variant="b"][data-theme="dark"] .compare-tray .btn-ghost:hover {
-    background: rgba(17, 19, 24, .12);
-    box-shadow: none;
-  }
-}
 @media (max-width: 560px) {
   .ab-dock { left: 10px; }
   .ab-badge, .ab-roll { display: none; }
@@ -1288,842 +1247,144 @@ html[data-variant="b"] .compare-tray .btn-ghost {
 }
 @media print { .ab-dock, .ab-switch { display: none !important; } }
 
-/* ---------------------------------------------------------------- Site B Tokens & Electric Yellow Chrome Palette */
+/* ================================================================ SITE B: "SHOP SIGN"
+   Site A plus the brand-kit review of 2026-12-10:
+   - warmer UI: Sign Navy is the action colour, cream neutrals replace cool blue-grey,
+     meaning colours come from the logo (navy blue, awning red, sign gold, leaf green);
+   - Fraunces (soft, not wonky) on big display headlines, to bridge the Cooper-style logo;
+   - JetBrains Mono for counts and spec numbers;
+   - Anek (9 Indian scripts) and Noto Sans Devanagari so Idea Box lines never fall back
+     to mismatched phone fonts;
+   - the small mark (assets/brand/mark-b.svg) for the browser tab, swapped in by ab.js;
+   - a warm dark mode that passes WCAG 2.2 AA (table in brand-kit-b).
+   Every rule is scoped to html[data-variant="b"]: Site A never loads these fonts or colours. */
+
 html[data-variant="b"] {
-  --ground: #f6f4e8;
-  --paper: #fffef7;
-  --panel: #f2eed6;
-  --tile: #e6e8ef;
-  --wash: #ebe6c7;
+  --ground: #fffdf8;
+  --paper: #ffffff;
+  --panel: #f5f0e6;
+  --tile: #ede6d8;
+  --wash: #e9e1d2;
   --soft: var(--wash);
-  --line: rgba(17, 19, 24, .14);
-  --outline: #525663;
-  --ink: #101218;
-  --muted-ink: #3d414d;
-  --action: #0f172a;
-  --on-action: #ffe600;
-  --tonal: #fff070;
-  --on-tonal: #101218;
-  --red-ink: #b3261e;
-  --snack: #101218;
-  --snack-ink: #fffef2;
-  --snack-action: #ffe600;
-  --gold-soft: #fff6a8;
-  --scrim: rgba(10, 12, 18, .58);
-  --b-volt: #ffe600;
-  --b-on-volt: #101218;
-  --b-chrome-bg: linear-gradient(155deg var(--in-oklab), rgba(255, 255, 255, .93) 0%, rgba(250, 248, 235, .86) 48%, rgba(235, 238, 246, .9) 100%);
-  --b-chrome-card: linear-gradient(155deg var(--in-oklab), rgba(255, 255, 255, .96) 0%, rgba(252, 248, 224, .9) 58%, rgba(236, 240, 248, .92) 100%);
-  --b-chrome-rim: rgba(255, 255, 255, .96);
-  --b-chrome-edge: rgba(17, 19, 24, .14);
-  --b-chrome-shadow:
-    0 14px 36px -14px rgba(17, 19, 24, .18),
-    0 3px 10px -4px rgba(217, 165, 0, .2),
-    inset 0 1px 0 rgba(255, 255, 255, .98),
-    inset 0 -1px 0 rgba(170, 145, 30, .18);
-  --b-chrome-shadow-hover:
-    0 20px 46px -12px rgba(234, 179, 8, .38),
-    0 6px 16px -4px rgba(17, 19, 24, .14),
-    inset 0 1px 0 #ffffff;
-  --b-band-bg: linear-gradient(130deg var(--in-oklab), #fff47a 0%, #ffe600 32%, #ffc800 66%, #fff69e 100%);
-  --b-heading-grad: linear-gradient(120deg var(--in-oklab), #090b10 0%, #2f2800 45%, #111318 75%, #4d3d00 100%);
-  --b-btn-volt-bg: linear-gradient(120deg var(--in-oklab), #ffe600 0%, #fff463 26%, #ffb800 54%, #ffea1f 80%, #ffd000 100%);
-  --b-btn-tonal-bg: linear-gradient(140deg var(--in-oklab), #ffffff 0%, #fff49e 50%, #f1f4fa 100%);
-  --b-btn-ghost-bg: linear-gradient(155deg var(--in-oklab), rgba(255, 255, 255, .9) 0%, rgba(250, 246, 218, .82) 100%);
-  color-scheme: light;
+  --line: #dcd3c3;
+  --outline: #78706a;
+  --ink: #1f1c18;
+  --muted-ink: #4d4740;
+  --action: #1b457c;          /* Sign Navy, straight from the logo */
+  --on-action: #ffffff;
+  --tonal: #f7e4ad;           /* sign-gold tint: chosen, current, secondary action */
+  --on-tonal: #3a2b05;
+  --blue: #2f63a8; --red: #c92421; --yellow: #e2b33c; --green: #2e7d4f;
+  --red-ink: #a51d1a;
+  --snack: #2a2620; --snack-ink: #f5efe4; --snack-action: #f2cf72;
+  --gold-soft: #fbf0d2;
+  --scrim: rgba(31, 28, 24, .42);
+  --placeholder: #6b645b;
+  --serif: "Fraunces", "Google Sans Flex", ui-serif, Georgia, serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --indic: "Anek Devanagari", "Anek Bangla", "Anek Gujarati", "Anek Gurmukhi", "Anek Kannada", "Anek Malayalam", "Anek Odia", "Anek Tamil", "Anek Telugu", "Noto Sans Devanagari";
+  --display: "Google Sans Flex", "Google Sans", var(--indic), Roboto, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --body: var(--display);
+  --select-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234d4740' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E");
 }
-
 html[data-variant="b"][data-theme="dark"] {
-  --ground: #090a0f;
-  --paper: #14161f;
-  --panel: #191c26;
-  --tile: #202430;
-  --wash: #272b3a;
-  --soft: #272b3a;
-  --line: rgba(255, 230, 0, .22);
-  --outline: #a39a68;
-  --ink: #f8f9fc;
-  --muted-ink: #cfd4e0;
-  --action: #ffe600;
-  --on-action: #101218;
-  --tonal: #2d270a;
-  --on-tonal: #fff494;
-  --red-ink: #f7b8b3;
-  --snack: #ffe600;
-  --snack-ink: #101218;
-  --snack-action: #101218;
-  --placeholder: #9ea5b8;
-  --gold-soft: #2c2507;
-  --b-volt: #ffe600;
-  --b-on-volt: #101218;
-  --b-chrome-bg: linear-gradient(155deg var(--in-oklab), rgba(32, 34, 44, .92) 0%, rgba(19, 20, 28, .88) 52%, rgba(30, 28, 18, .92) 100%);
-  --b-chrome-card: linear-gradient(155deg var(--in-oklab), rgba(36, 38, 48, .94) 0%, rgba(21, 22, 30, .94) 60%, rgba(36, 32, 16, .92) 100%);
-  --b-chrome-rim: rgba(255, 235, 110, .28);
-  --b-chrome-edge: rgba(255, 230, 0, .22);
-  --b-chrome-shadow:
-    0 16px 40px -12px rgba(0, 0, 0, .72),
-    0 2px 10px -2px rgba(255, 230, 0, .14),
-    inset 0 1px 0 rgba(255, 240, 140, .22),
-    inset 0 -1px 0 rgba(0, 0, 0, .48);
-  --b-chrome-shadow-hover:
-    0 22px 50px -12px rgba(255, 230, 0, .34),
-    0 4px 14px rgba(0, 0, 0, .55),
-    inset 0 1px 0 rgba(255, 244, 160, .42);
-  --b-band-bg: linear-gradient(130deg var(--in-oklab), #292205 0%, #3a3006 38%, #1a1c26 72%, #302805 100%);
-  --b-heading-grad: linear-gradient(120deg var(--in-oklab), #ffffff 0%, #fff275 42%, #ffe600 72%, #ffffff 100%);
-  --b-btn-volt-bg: linear-gradient(120deg var(--in-oklab), #ffe600 0%, #fff675 28%, #ffc400 58%, #ffe600 84%, #ffd400 100%);
-  --b-btn-tonal-bg: linear-gradient(140deg var(--in-oklab), #332c0a 0%, #242009 55%, #3d350c 100%);
-  --b-btn-ghost-bg: linear-gradient(155deg var(--in-oklab), rgba(34, 36, 46, .84) 0%, rgba(22, 23, 30, .82) 100%);
-  color-scheme: dark;
+  --ground: #15130f;
+  --paper: #1e1b16;
+  --panel: #28241e;
+  --tile: #322d26;
+  --wash: #322d26;
+  --soft: #322d26;
+  --line: #4a443b;
+  --outline: #948b7f;
+  --ink: #ede6da;
+  --muted-ink: #cdc4b5;
+  --action: #a9c4ea;
+  --on-action: #0b2547;
+  --tonal: #4d3c10;
+  --on-tonal: #f7e4ad;
+  --red-ink: #f2b8b5;
+  --snack: #ede6da; --snack-ink: #1f1c18; --snack-action: #1b457c;
+  --placeholder: #a39a8c;
+  --sign-navy: #a9c4ea;
+  --sign-rim: #3a5a86;
+  --gold-soft: #302814;
+  --scrim: rgba(0, 0, 0, .55);
+  --select-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23cdc4b5' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E");
 }
 
-/* ---------------------------------------------------------------- Pronounced Dynamic Electric Yellow Aurora & Chrome Backdrop */
-html[data-variant="b"] body {
-  position: relative;
-  background-color: var(--ground);
+/* ---------------------------------------------------------------- Colours Site A hard-codes */
+html[data-variant="b"] .subnav a.is-live::before { background: var(--red); }
+html[data-variant="b"] .on-wash { --fg-muted: #5a4512; --hair: rgba(58, 43, 5, .2); }
+html[data-variant="b"] .surface-ink p,
+html[data-variant="b"] .stage.is-here p { color: #5a4512; }
+html[data-variant="b"] .stage:nth-child(1) { --c: var(--blue); }
+html[data-variant="b"] .stage:nth-child(2) { --c: var(--red); }
+html[data-variant="b"] .stage:nth-child(3) { --c: var(--yellow); --ci: var(--ink); }
+html[data-variant="b"] .stage:nth-child(4) { --c: var(--green); }
+html[data-variant="b"] .cats li:nth-child(1) { --c: #dbe6f3; }
+html[data-variant="b"] .cats li:nth-child(2) { --c: #c4d5ec; }
+html[data-variant="b"] .cats li:nth-child(3) { --c: #f4c2b8; }
+html[data-variant="b"] .cats li:nth-child(4) { --c: #f6dc93; }
+html[data-variant="b"] .cats li:nth-child(5) { --c: #bfe0c8; }
+html[data-variant="b"] .cats li:nth-child(6) { --c: #e8d3c0; }
+html[data-variant="b"] .checker { background-image: linear-gradient(45deg, #dcd3c3 25%, transparent 25%), linear-gradient(-45deg, #dcd3c3 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #dcd3c3 75%), linear-gradient(-45deg, transparent 75%, #dcd3c3 75%); }
+html[data-variant="b"] .dropzone.has-file { box-shadow: inset 0 0 0 2px var(--green); }
+html[data-variant="b"] .dropzone.is-bad { box-shadow: inset 0 0 0 2px var(--red); }
+html[data-variant="b"] .art-checks li[data-state="ok"]::before { background-color: var(--green); }
+html[data-variant="b"] .art-checks li[data-state="bad"]::before { background-color: var(--red); }
+/* Vibe dots get their colour inline from core.js (Site A's four); swap them for Site B's. */
+html[data-variant="b"] .vibe-dot[style*="#4285F4" i] { background: var(--blue) !important; }
+html[data-variant="b"] .vibe-dot[style*="#EA4335" i] { background: var(--red) !important; }
+html[data-variant="b"] .vibe-dot[style*="#FBBC04" i] { background: var(--yellow) !important; }
+html[data-variant="b"] .vibe-dot[style*="#34A853" i] { background: var(--green) !important; }
+html[data-variant="b"][data-theme="dark"] .on-wash { --fg: #f7e4ad; --fg-muted: #e8cf86; --hair: rgba(247, 228, 173, .2); }
+html[data-variant="b"][data-theme="dark"] .surface-ink p { color: var(--on-tonal); }
+html[data-variant="b"][data-theme="dark"] .stage.is-here p { color: #e8cf86; }
+html[data-variant="b"][data-theme="dark"] .note.mine .kind,
+html[data-variant="b"][data-theme="dark"] .note.mine .note-foot { color: var(--action); }
+html[data-variant="b"][data-theme="dark"] .card-media,
+html[data-variant="b"][data-theme="dark"] .ig { background: radial-gradient(120% 90% at 50% 38%, #f3efe7 0%, #dcd6cb 58%, #bdb5a8 100%); }
+
+/* ---------------------------------------------------------------- Type
+   Fraunces only on the two biggest display sizes (page and section headlines).
+   Everything else, including the voting console, stays Google Sans Flex. */
+html[data-variant="b"] :is(.display.h1, .display.h2):not(.pv *) {
+  font-family: var(--serif);
+  font-variation-settings: "SOFT" 100, "WONK" 0;
+  font-optical-sizing: auto;
+  font-weight: 640;
+  letter-spacing: -.015em;
 }
-html[data-variant="b"] body::before {
-  content: "";
-  position: fixed;
-  inset: -24%;
-  z-index: -2;
-  pointer-events: none;
-  background:
-    radial-gradient(50% 42% at 15% 12%, rgba(255, 230, 0, .52), transparent 64%),
-    radial-gradient(46% 40% at 86% 18%, rgba(255, 196, 0, .4), transparent 66%),
-    radial-gradient(52% 46% at 72% 82%, rgba(255, 242, 60, .44), transparent 68%),
-    radial-gradient(44% 38% at 18% 82%, rgba(217, 249, 45, .3), transparent 66%),
-    conic-gradient(from 110deg at 50% 45%, rgba(255, 255, 255, .65), rgba(255, 238, 88, .48), rgba(224, 231, 242, .72), rgba(255, 221, 0, .42), rgba(255, 255, 255, .65)),
-    linear-gradient(145deg var(--in-oklab), #fffdf0 0%, #f1f4fa 48%, #fff6b8 100%);
-  will-change: transform;
+/* Counts, prices in specs and other tabular numbers. */
+html[data-variant="b"] :is(.tiles b, .opt-row .n, .ask-btn b, .hm-target-top span, #idea-count, .tag.overtime, [data-mono]) {
+  font-family: var(--mono);
+  font-variation-settings: normal;
+  letter-spacing: 0;
 }
-html[data-variant="b"][data-theme="dark"] body::before {
-  background:
-    radial-gradient(50% 42% at 15% 12%, rgba(255, 230, 0, .3), transparent 64%),
-    radial-gradient(46% 40% at 86% 18%, rgba(255, 179, 0, .24), transparent 66%),
-    radial-gradient(52% 46% at 72% 82%, rgba(250, 204, 21, .26), transparent 68%),
-    radial-gradient(44% 38% at 18% 82%, rgba(190, 242, 40, .16), transparent 66%),
-    conic-gradient(from 110deg at 50% 45%, rgba(18, 20, 28, .92), rgba(74, 62, 6, .55), rgba(22, 24, 34, .94), rgba(88, 72, 4, .48), rgba(18, 20, 28, .92)),
-    linear-gradient(145deg var(--in-oklab), #07080d 0%, #141207 52%, #0a0b10 100%);
-}
-html[data-variant="b"] body::after {
-  content: "";
-  position: fixed;
-  inset: -10%;
-  z-index: -1;
-  pointer-events: none;
-  background: linear-gradient(112deg, transparent 0%, rgba(255, 255, 255, .42) 45%, rgba(255, 235, 59, .18) 50%, transparent 56%);
-  opacity: .72;
-  will-change: transform;
-}
-html[data-variant="b"][data-theme="dark"] body::after {
-  background: linear-gradient(112deg, transparent 0%, rgba(255, 230, 0, .09) 46%, rgba(255, 255, 255, .07) 50%, transparent 56%);
-  opacity: .78;
-}
-@media (prefers-reduced-motion: no-preference) {
-  html[data-variant="b"] body::before {
-    animation: b-aurora-drift 13s ease-in-out infinite alternate;
-  }
-  html[data-variant="b"] body::after {
-    animation: b-chrome-sweep 9s ease-in-out infinite alternate;
-  }
-  html[data-variant="b"] .btn-volt,
-  html[data-variant="b"] .on-wash,
-  html[data-variant="b"] .vote-frame,
-  html[data-variant="b"] .stage.is-here {
-    animation: b-volt-flow 5.5s ease-in-out infinite alternate;
-  }
-}
-@keyframes b-aurora-drift {
-  0% { transform: translate3d(-4%, -2.5%, 0) scale(1) rotate(-1.5deg); }
-  50% { transform: translate3d(3.5%, 2%, 0) scale(1.06) rotate(2.5deg); }
-  100% { transform: translate3d(-2%, 3.5%, 0) scale(1.03) rotate(-2deg); }
-}
-@keyframes b-chrome-sweep {
-  0% { transform: translate3d(-12%, -4%, 0); }
-  100% { transform: translate3d(12%, 4%, 0); }
-}
-@keyframes b-volt-flow {
-  0% { background-position: 0% 50%; }
-  100% { background-position: 100% 50%; }
+html[data-variant="b"] .tiles b { font-weight: 700; font-size: 28px; }
+/* Idea Box: lines people write, in their own script. Noto Sans Devanagari sits closest to
+   Sans Flex's weight and x-height for long Hindi or Marathi lines; Anek covers the rest. */
+html[data-variant="b"] :is(.note q, #idea) {
+  font-family: "Google Sans Flex", "Noto Sans Devanagari", var(--indic), system-ui, sans-serif;
 }
 
-/* ---------------------------------------------------------------- Display Typography & Chrome Headings */
-html[data-variant="b"] .hero-head .display.h1,
-html[data-variant="b"] .page-hero .display.h1,
-html[data-variant="b"] .section-head .display.h2,
-html[data-variant="b"] .artist-band .display.h2 {
-  background: var(--b-heading-grad);
-  background-size: 180% 180%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-}
-html[data-variant="b"] .hero-head .display.h1 .nw,
-html[data-variant="b"] .page-hero .display.h1 .nw,
-html[data-variant="b"] .artist-band .display.h2 .nw {
-  background: inherit;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-@media (forced-colors: active) {
-  html[data-variant="b"] .hero-head .display.h1,
-  html[data-variant="b"] .page-hero .display.h1,
-  html[data-variant="b"] .section-head .display.h2,
-  html[data-variant="b"] .artist-band .display.h2 {
-    background: none;
-    color: CanvasText;
-    -webkit-text-fill-color: CanvasText;
-  }
-}
-
-/* ---------------------------------------------------------------- Utility Strip, Chrome Header, Subnav & Tabbar */
-html[data-variant="b"] .utility {
-  background: linear-gradient(95deg var(--in-oklab), #101218 0%, #26220a 45%, #12141c 80%, #241f06 100%);
-  color: #fffef0;
-  border-top: 0;
-  border-bottom: 3px solid transparent;
-  border-image: linear-gradient(90deg, #ffe600, #fff685, #ffb800, #e5ff00, #ffe600) 1;
-  box-shadow: 0 6px 22px -6px rgba(17, 19, 24, .5);
-}
-html[data-variant="b"] .utility a {
-  color: #101218;
-  background: linear-gradient(125deg var(--in-oklab), #ffe600, #fff57a);
-  border: 1px solid rgba(255, 255, 255, .7);
-  border-radius: 999px;
-  min-height: 32px;
-  padding: 0 14px;
-  text-decoration: none;
-  box-shadow: 0 3px 10px -2px rgba(255, 230, 0, .55);
-  transition: filter .18s ease, transform .25s var(--spring);
-}
-@media (hover: hover) and (pointer: fine) {
-  html[data-variant="b"] .utility a:hover {
-    filter: brightness(1.06);
-    transform: translateY(-1px);
-  }
-}
-
-html[data-variant="b"] .site-header {
-  background: linear-gradient(180deg var(--in-oklab), rgba(255, 255, 255, .86), rgba(252, 248, 224, .78));
-  backdrop-filter: blur(22px) saturate(1.55);
-  -webkit-backdrop-filter: blur(22px) saturate(1.55);
-  border-bottom: 1.5px solid rgba(255, 220, 0, .45);
-  box-shadow: 0 6px 26px -10px rgba(17, 19, 24, .14), inset 0 1px 0 rgba(255, 255, 255, .98);
-}
-html[data-variant="b"][data-theme="dark"] .site-header {
-  background: linear-gradient(180deg var(--in-oklab), rgba(14, 15, 21, .86), rgba(24, 21, 9, .8));
-  border-bottom-color: rgba(255, 230, 0, .3);
-  box-shadow: 0 8px 28px -10px rgba(0, 0, 0, .65), inset 0 1px 0 rgba(255, 235, 110, .16);
-}
-html[data-variant="b"] .subnav { background: transparent; }
-html[data-variant="b"] .nav a,
-html[data-variant="b"] .subnav a {
-  position: relative;
-  overflow: hidden;
-  transition:
-    border-radius .3s var(--spring),
-    background-color .18s ease,
-    box-shadow .2s ease,
-    transform .25s cubic-bezier(.34, 1.45, .5, 1);
-  transition-timing-function: linear(0, .016, .06, .226, .89 18%, 1.09 36%, .98 60%, 1.01 80%, 1);
-}
-html[data-variant="b"] .subnav a {
-  background: var(--b-btn-ghost-bg);
-  box-shadow: inset 0 0 0 1px var(--b-chrome-edge), inset 0 1px 0 var(--b-chrome-rim);
-}
-html[data-variant="b"] .nav a.nav-vote:not([aria-current]) {
+/* ---------------------------------------------------------------- A/B switcher in Site B colours */
+html[data-variant="b"] .ab-switch { background: var(--panel); border-color: var(--line); }
+html[data-variant="b"] .ab-switch[aria-checked="true"] .ab-sw-track { background: var(--action); }
+html[data-variant="b"] .ab-switch[aria-checked="true"] .ab-sw-thumb { background: var(--on-action); }
+html[data-variant="b"] .ab-switch[data-active="b"] .ab-sw-lbl[data-sw="b"] { color: var(--action); }
+html[data-variant="b"] .ab-dock {
+  background: rgba(255, 253, 248, .94);
+  border-color: var(--line);
   color: var(--ink);
-  font-weight: 700;
-}
-html[data-variant="b"][data-theme="dark"] .nav a.nav-vote:not([aria-current]) {
-  color: #ffe600;
-}
-html[data-variant="b"] .nav a[aria-current="page"],
-html[data-variant="b"] .subnav a[aria-current="true"] {
-  background: var(--b-btn-volt-bg);
-  color: var(--b-on-volt);
-  box-shadow: 0 6px 16px -4px rgba(234, 179, 8, .58), inset 0 1px 0 rgba(255, 255, 255, .75);
-}
-html[data-variant="b"] .searchbox {
-  background: var(--b-chrome-bg);
-  box-shadow: inset 0 0 0 1px var(--b-chrome-edge), inset 0 1px 0 var(--b-chrome-rim), 0 2px 8px -4px rgba(17, 19, 24, .12);
-}
-html[data-variant="b"] .tabbar {
-  background: linear-gradient(180deg var(--in-oklab), rgba(255, 253, 240, .9), rgba(246, 242, 212, .92));
-  backdrop-filter: blur(22px) saturate(1.55);
-  -webkit-backdrop-filter: blur(22px) saturate(1.55);
-  border-top: 1.5px solid rgba(255, 224, 0, .48);
-  box-shadow: 0 -8px 28px -10px rgba(17, 19, 24, .16);
-}
-html[data-variant="b"][data-theme="dark"] .tabbar {
-  background: linear-gradient(180deg var(--in-oklab), rgba(16, 17, 23, .92), rgba(26, 23, 10, .92));
-  border-top-color: rgba(255, 230, 0, .28);
-}
-html[data-variant="b"] .tabbar [aria-current="page"]:not(.tab-vote)::before {
-  background: linear-gradient(135deg var(--in-oklab), #fff48a, #ffe600);
-}
-html[data-variant="b"] .tabbar .pill {
-  background: var(--b-btn-volt-bg);
-  color: var(--b-on-volt);
-  box-shadow: 0 5px 16px -3px rgba(234, 179, 8, .65), inset 0 1px 0 rgba(255, 255, 255, .8);
-}
-
-/* ---------------------------------------------------------------- Dynamic & Responsive Electric-Volt Action Buttons */
-html[data-variant="b"] .btn,
-html[data-variant="b"] .up,
-html[data-variant="b"] .filters button,
-html[data-variant="b"] .seg button,
-html[data-variant="b"] .quick-sizes button {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-}
-html[data-variant="b"] .takedown-btn,
-html[data-variant="b"] .compare-btn,
-html[data-variant="b"] .save-open,
-html[data-variant="b"] .quick-open,
-html[data-variant="b"] .icon-btn {
-  isolation: isolate;
-}
-
-html[data-variant="b"] .btn {
-  min-height: clamp(48px, 4.8vw, 54px);
-  padding: 0 clamp(18px, 2.2vw, 26px);
-  font-size: clamp(14.5px, 0.4vw + 13px, 16px);
-  font-weight: 650;
-  background: var(--b-btn-tonal-bg);
-  color: var(--ink);
-  box-shadow:
-    0 6px 16px -6px rgba(17, 19, 24, .22),
-    inset 0 1px 0 rgba(255, 255, 255, .92),
-    inset 0 0 0 1px var(--b-chrome-edge);
-  transition:
-    transform .28s cubic-bezier(.34, 1.45, .5, 1),
-    border-radius .28s cubic-bezier(.34, 1.45, .5, 1),
-    box-shadow .22s ease,
-    background-position .45s ease,
-    filter .18s ease;
-  transition-timing-function:
-    linear(0, .016, .06, .226, .89 18%, 1.09 36%, .98 60%, 1.01 80%, 1),
-    linear(0, .016, .06, .226, .89 18%, 1.09 36%, .98 60%, 1.01 80%, 1),
-    ease, ease, ease;
-}
-html[data-variant="b"] .btn-sm {
-  min-height: 44px;
-  padding: 0 clamp(14px, 1.6vw, 18px);
-  font-size: 14px;
-}
-html[data-variant="b"] .btn-volt {
-  background: var(--b-btn-volt-bg);
-  background-size: 240% 240%;
-  background-position: 0% 50%;
-  color: var(--b-on-volt);
-  font-weight: 700;
-  box-shadow:
-    0 12px 28px -6px rgba(234, 179, 8, .62),
-    0 4px 10px -2px rgba(17, 19, 24, .18),
-    inset 0 1px 0 rgba(255, 255, 255, .86),
-    inset 0 -2px 0 rgba(168, 108, 0, .28);
-}
-html[data-variant="b"][data-theme="dark"] .btn-volt {
-  box-shadow:
-    0 12px 30px -6px rgba(255, 230, 0, .48),
-    0 3px 10px rgba(0, 0, 0, .5),
-    inset 0 1px 0 rgba(255, 255, 255, .88);
-}
-html[data-variant="b"] .btn-ghost {
-  background: var(--b-btn-ghost-bg);
-  color: var(--ink);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  box-shadow:
-    0 4px 12px -6px rgba(17, 19, 24, .16),
-    inset 0 0 0 1.2px var(--outline),
-    inset 0 1px 0 var(--b-chrome-rim);
-}
-html[data-variant="b"] .on-wash .btn-ghost {
-  background: rgba(255, 255, 255, .74);
-  color: #101218;
-  box-shadow:
-    0 4px 14px -6px rgba(17, 19, 24, .22),
-    inset 0 0 0 1.2px rgba(16, 18, 24, .42),
-    inset 0 1px 0 rgba(255, 255, 255, .95);
-}
-html[data-variant="b"][data-theme="dark"] .on-wash .btn-ghost {
-  background: rgba(16, 18, 24, .66);
-  color: #fff69a;
-  box-shadow:
-    0 4px 14px -6px rgba(0, 0, 0, .45),
-    inset 0 0 0 1.2px rgba(255, 230, 0, .44),
-    inset 0 1px 0 rgba(255, 255, 255, .15);
-}
-
-/* Pointer-tracking chrome specular spotlight on ::before (never touches ::after arrow/hit-area) */
-html[data-variant="b"] .btn::before,
-html[data-variant="b"] .up::before,
-html[data-variant="b"] .filters button::before,
-html[data-variant="b"] .seg button::before,
-html[data-variant="b"] .quick-sizes button::before,
-html[data-variant="b"] .takedown-btn::before,
-html[data-variant="b"] .compare-btn::before,
-html[data-variant="b"] .save-open::before,
-html[data-variant="b"] .quick-open::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  z-index: -1;
-  opacity: 0;
-  background:
-    radial-gradient(130px circle at var(--b-mx, 50%) var(--b-my, 50%), rgba(255, 245, 110, .42), rgba(255, 255, 255, .24) 45%, transparent 74%),
-    linear-gradient(115deg, transparent 25%, rgba(255, 255, 255, .3) 50%, transparent 75%);
-  transition: opacity .2s ease;
-}
-html[data-variant="b"] .btn > *,
-html[data-variant="b"] .up > *,
-html[data-variant="b"] .takedown-btn > *,
-html[data-variant="b"] .save-open > *,
-html[data-variant="b"] .quick-open > * {
-  position: relative;
-  z-index: 1;
-}
-@media (hover: hover) and (pointer: fine) {
-  html[data-variant="b"] .btn:hover::before,
-  html[data-variant="b"] .up:hover::before,
-  html[data-variant="b"] .filters button:hover::before,
-  html[data-variant="b"] .seg button:hover::before,
-  html[data-variant="b"] .quick-sizes button:hover::before,
-  html[data-variant="b"] .takedown-btn:hover::before,
-  html[data-variant="b"] .compare-btn:hover::before,
-  html[data-variant="b"] .save-open:hover::before,
-  html[data-variant="b"] .quick-open:hover::before {
-    opacity: 1;
-  }
-  html[data-variant="b"] .btn:hover {
-    transform: translateY(-2px);
-    filter: none;
-    box-shadow: var(--b-chrome-shadow-hover);
-  }
-  html[data-variant="b"] .btn-volt:hover {
-    background-position: 100% 50%;
-    box-shadow:
-      0 16px 36px -6px rgba(234, 179, 8, .72),
-      0 6px 14px -2px rgba(17, 19, 24, .22),
-      inset 0 1px 0 rgba(255, 255, 255, .95);
-  }
-  html[data-variant="b"] .btn-ghost:hover {
-    background: linear-gradient(155deg var(--in-oklab), #ffffff 0%, #fff49e 100%);
-    box-shadow:
-      0 10px 26px -8px rgba(234, 179, 8, .44),
-      inset 0 0 0 1.5px #101218,
-      inset 0 1px 0 #ffffff;
-  }
-  html[data-variant="b"][data-theme="dark"] .btn-ghost:hover {
-    background: linear-gradient(155deg var(--in-oklab), rgba(56, 48, 12, .94), rgba(26, 26, 34, .94));
-    color: #ffe600;
-    box-shadow:
-      0 10px 26px -8px rgba(255, 230, 0, .35),
-      inset 0 0 0 1.5px #ffe600,
-      inset 0 1px 0 rgba(255, 248, 170, .3);
-  }
-}
-
-html[data-variant="b"] .btn:active,
-html[data-variant="b"] .up:active,
-html[data-variant="b"] .filters button:active,
-html[data-variant="b"] .seg button:active,
-html[data-variant="b"] .quick-sizes button:active,
-html[data-variant="b"] .takedown-btn:active,
-html[data-variant="b"] .compare-btn:active {
-  transform: translateY(0) scale(.965);
-  border-radius: 14px;
-}
-html[data-variant="b"] .btn:focus-visible,
-html[data-variant="b"] .up:focus-visible,
-html[data-variant="b"] .filters button:focus-visible,
-html[data-variant="b"] .seg button:focus-visible {
-  outline: 3px solid var(--action);
-  outline-offset: 3px;
-  box-shadow: 0 0 0 6px rgba(255, 230, 0, .42);
-}
-
-/* Tactile Ripple + Spring Confirmation Pulse */
-html[data-variant="b"] .b-ripple {
-  position: absolute;
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: -1;
-  background: radial-gradient(circle, rgba(255, 255, 255, .65) 0%, rgba(255, 245, 120, .25) 60%, transparent 72%);
-  transform: scale(0);
-  opacity: .9;
-  animation: b-ripple-out .55s cubic-bezier(.2, .8, .2, 1) forwards;
-}
-html[data-variant="b"] .btn-ghost .b-ripple,
-html[data-variant="b"] .up .b-ripple,
-html[data-variant="b"] .filters button .b-ripple {
-  background: radial-gradient(circle, rgba(255, 212, 0, .42) 0%, rgba(255, 230, 0, .14) 60%, transparent 72%);
-}
-@keyframes b-ripple-out { to { transform: scale(1); opacity: 0; } }
-html[data-variant="b"] .is-pop { animation: b-btn-pop .4s cubic-bezier(.34, 1.56, .5, 1); }
-@keyframes b-btn-pop {
-  0% { transform: scale(.92); }
-  55% { transform: scale(1.06); }
-  100% { transform: scale(1); }
-}
-
-/* Responsive button stacking across mobile & tablet breakpoints */
-@media (max-width: 560px) {
-  html[data-variant="b"] .actions,
-  html[data-variant="b"] .btn-row { gap: 10px; }
-  html[data-variant="b"] .actions .btn,
-  html[data-variant="b"] .btn-row .btn { flex: 1 1 auto; }
-  html[data-variant="b"] .actions .btn-volt,
-  html[data-variant="b"] .btn-row .btn-volt { flex: 1 1 100%; }
-  html[data-variant="b"] .buy { flex-wrap: wrap; }
-  html[data-variant="b"] .buy #add { flex: 1 1 100%; }
-  html[data-variant="b"] .buy #p-save-btn,
-  html[data-variant="b"] .buy #p-share-btn { flex: 1 1 calc(50% - 4px); min-height: 48px; }
-}
-
-/* ---------------------------------------------------------------- Chrome Panels, Cards, Bands & Process */
-html[data-variant="b"] .surface,
-html[data-variant="b"] .threshold,
-html[data-variant="b"] .rail,
-html[data-variant="b"] .hero-side .lede,
-html[data-variant="b"] .facts,
-html[data-variant="b"] .spec,
-html[data-variant="b"] .off-sale,
-html[data-variant="b"] .off-round,
-html[data-variant="b"] .gate,
-html[data-variant="b"] .plp-filters,
-html[data-variant="b"] .table-wrap,
-html[data-variant="b"] .empty-state,
-html[data-variant="b"] .hm-studio,
-html[data-variant="b"] .an-raw {
-  background: var(--b-chrome-bg);
-  border: 1px solid var(--b-chrome-edge);
-  box-shadow: var(--b-chrome-shadow);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-}
-html[data-variant="b"] .surface-ink,
-html[data-variant="b"] .pdp-idea-quote,
-html[data-variant="b"] .artist-cut {
-  background: linear-gradient(145deg var(--in-oklab), #fff48a, #ffe838);
-  color: #101218;
-  border: 1px solid rgba(255, 255, 255, .92);
-  box-shadow: var(--b-chrome-shadow);
-}
-html[data-variant="b"] .surface-ink p { color: #2b2608; }
-html[data-variant="b"][data-theme="dark"] .surface-ink,
-html[data-variant="b"][data-theme="dark"] .pdp-idea-quote,
-html[data-variant="b"][data-theme="dark"] .artist-cut {
-  background: linear-gradient(145deg var(--in-oklab), rgba(54, 46, 8, .92), rgba(28, 25, 10, .92));
-  color: #fff6a8;
-  border-color: rgba(255, 230, 0, .3);
-}
-html[data-variant="b"][data-theme="dark"] .surface-ink p { color: #e8dea0; }
-
-html[data-variant="b"] .on-wash {
-  background: var(--b-band-bg);
-  background-size: 220% 220%;
-  color: #101218;
-  --fg: #101218;
-  --fg-muted: #292408;
-  --hair: rgba(16, 18, 24, .2);
-  border: 1.5px solid rgba(255, 255, 255, .92);
-  box-shadow: 0 22px 58px -18px rgba(234, 179, 8, .44), inset 0 1px 0 rgba(255, 255, 255, .96);
-}
-html[data-variant="b"][data-theme="dark"] .on-wash {
-  color: #fff8b8;
-  --fg: #fff8b8;
-  --fg-muted: #e5dc98;
-  --hair: rgba(255, 230, 0, .24);
-  border-color: rgba(255, 230, 0, .32);
-  box-shadow: 0 24px 60px -18px rgba(0, 0, 0, .72), 0 0 40px -16px rgba(255, 230, 0, .22), inset 0 1px 0 rgba(255, 240, 140, .22);
-}
-html[data-variant="b"] .on-dark {
-  background: var(--b-chrome-bg);
-  border: 1px solid var(--b-chrome-edge);
-  box-shadow: var(--b-chrome-shadow);
-}
-
-html[data-variant="b"] .stats > li,
-html[data-variant="b"] .ruled li,
-html[data-variant="b"] .tiles li,
-html[data-variant="b"] .badges > div,
-html[data-variant="b"] .values li,
-html[data-variant="b"] .faq details,
-html[data-variant="b"] .ticks li,
-html[data-variant="b"] .note,
-html[data-variant="b"] .path li,
-html[data-variant="b"] .rowlist > li,
-html[data-variant="b"] .roster a,
-html[data-variant="b"] .ship-box div,
-html[data-variant="b"] .takedown-pdp-row,
-html[data-variant="b"] .vote-takedown {
-  background: var(--b-chrome-card);
-  border: 1px solid var(--b-chrome-edge);
-  box-shadow: var(--b-chrome-shadow);
-}
-html[data-variant="b"] .stats > li.is-volt,
-html[data-variant="b"] .on-wash .stats > li.is-volt {
-  background: linear-gradient(135deg var(--in-oklab), #101218 0%, #24210b 100%);
-  color: #ffe600;
-  box-shadow: 0 14px 30px -12px rgba(17, 19, 24, .45), inset 0 1px 0 rgba(255, 230, 0, .35), inset 0 0 0 1.5px #ffe600;
-}
-html[data-variant="b"] .stats > li.is-volt > span,
-html[data-variant="b"] .on-wash .stats > li.is-volt > span {
-  color: #f4eab0;
-}
-html[data-variant="b"] .note.mine { background: var(--b-band-bg); }
-
-/* Process Machine Stages */
-html[data-variant="b"] .stage {
-  background: var(--b-chrome-card);
-  border: 1px solid var(--b-chrome-edge);
-  box-shadow: var(--b-chrome-shadow);
-  transition: transform .3s cubic-bezier(.34, 1.45, .5, 1), border-radius .3s var(--spring), box-shadow .22s ease;
-}
-html[data-variant="b"] .stage.is-here {
-  background: var(--b-band-bg);
-  background-size: 200% 200%;
-  border-color: rgba(17, 19, 24, .28);
-  color: #101218;
-}
-html[data-variant="b"] .stage.is-here p,
-html[data-variant="b"] .stage.is-here .stat { color: #262208; }
-html[data-variant="b"][data-theme="dark"] .stage.is-here {
-  color: #fff6a8;
-  border-color: rgba(255, 230, 0, .42);
-}
-html[data-variant="b"][data-theme="dark"] .stage.is-here p,
-html[data-variant="b"][data-theme="dark"] .stage.is-here .stat { color: #ede29c; }
-html[data-variant="b"] .stage .num {
-  background: linear-gradient(145deg, var(--c), color-mix(in oklab, var(--c) 76%, #000000));
-}
-@media (hover: hover) and (pointer: fine) {
-  html[data-variant="b"] .stage:hover,
-  html[data-variant="b"] .roster a:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--b-chrome-shadow-hover);
-  }
-}
-
-/* Voting Console Electric Chrome Frame & Shadow DOM Theme Tokens */
-html[data-variant="b"] .vote-frame {
-  padding: 3px;
-  border-radius: 34px;
-  background: linear-gradient(130deg var(--in-oklab), #ffffff 0%, #ffe600 28%, #e2e8f0 52%, #ffd000 76%, #ffffff 100%);
-  background-size: 220% 220%;
-  box-shadow: 0 24px 56px -18px rgba(234, 179, 8, .5), 0 6px 16px -4px rgba(17, 19, 24, .14);
-}
-html[data-variant="b"][data-theme="dark"] .vote-frame {
-  background: linear-gradient(130deg var(--in-oklab), #ffe600 0%, #645814 34%, #facc15 68%, #474118 100%);
-  background-size: 220% 220%;
-  box-shadow: 0 26px 60px -16px rgba(0, 0, 0, .8), 0 0 42px -12px rgba(255, 230, 0, .38);
-}
-html[data-variant="b"] #vote {
-  --pv-bg: #fcfaf0;
-  --pv-surface: #f0ecd2;
-  --pv-line: #dbd5b2;
-  --pv-accent: #101218;
-  --pv-on-accent: #ffe600;
-  --pv-text: #101218;
-  --pv-muted: #454752;
-  --pv-bg-dark: #14161f;
-  --pv-surface-dark: #222533;
-  --pv-line-dark: #454020;
-  --pv-accent-dark: #ffe600;
-  --pv-on-accent-dark: #101218;
-  --pv-text-dark: #f8f9fc;
-  --pv-muted-dark: #cfd4e0;
-  --pv-panel-radius: 31px;
-}
-html[data-variant="b"] .vote-live {
-  background: linear-gradient(135deg var(--in-oklab), #ffffff, #fff494);
-  color: #101218;
-  box-shadow: inset 0 0 0 1.5px #101218, 0 0 0 2px #ffe600, 0 6px 18px -6px rgba(234, 179, 8, .48);
-}
-html[data-variant="b"][data-theme="dark"] .vote-live {
-  background: linear-gradient(135deg var(--in-oklab), #1a1c24, #2f290a);
-  color: #ffe600;
-  box-shadow: inset 0 0 0 1.5px #ffe600, 0 6px 18px -6px rgba(255, 230, 0, .32);
-}
-html[data-variant="b"] .day-bar .past {
-  background: linear-gradient(90deg var(--in-oklab), #101218, #5c4d08);
-}
-html[data-variant="b"][data-theme="dark"] .day-bar .past {
-  background: linear-gradient(90deg var(--in-oklab), #eab308, #ca8a04);
-}
-html[data-variant="b"] .day-bar .now {
-  background: linear-gradient(90deg var(--in-oklab), #ffe600, #fff685);
-  box-shadow: 0 0 10px rgba(255, 230, 0, .75);
-}
-html[data-variant="b"] .turnout-bar > i {
-  background: linear-gradient(90deg var(--in-oklab), #eab308, #ffe600, #fff263) !important;
-}
-
-/* Product Cards & Media (preserving untinted tee photography) */
-html[data-variant="b"] .card-media {
-  background: linear-gradient(155deg var(--in-oklab), #ffffff 0%, #edeff5 52%, #e0e3ec 100%);
-  border: 1px solid var(--b-chrome-edge);
-  box-shadow: 0 12px 28px -12px rgba(17, 19, 24, .2), inset 0 1px 0 rgba(255, 255, 255, .98);
-  transition: border-radius .3s var(--spring), transform .32s cubic-bezier(.34, 1.45, .5, 1), box-shadow .25s ease;
-}
-html[data-variant="b"][data-theme="dark"] .card-media {
-  background: linear-gradient(155deg var(--in-oklab), #252836 0%, #171922 100%);
-  box-shadow: 0 12px 28px -12px rgba(0, 0, 0, .7), inset 0 1px 0 rgba(255, 235, 120, .2);
-}
-@media (hover: hover) and (pointer: fine) {
-  html[data-variant="b"] .card:hover .card-media {
-    transform: translateY(-4px);
-    box-shadow: var(--b-chrome-shadow-hover);
-  }
-}
-html[data-variant="b"] .save-open,
-html[data-variant="b"] .compare-btn,
-html[data-variant="b"] .quick-open,
-html[data-variant="b"] .takedown-btn {
-  background: rgba(255, 255, 255, .9);
-  color: #101218;
-  backdrop-filter: blur(12px) saturate(1.4);
-  -webkit-backdrop-filter: blur(12px) saturate(1.4);
-  box-shadow: 0 4px 12px -4px rgba(17, 19, 24, .24), inset 0 1px 0 #ffffff, inset 0 0 0 1px rgba(17, 19, 24, .1);
-}
-html[data-variant="b"][data-theme="dark"] .takedown-btn,
-html[data-variant="b"][data-theme="dark"] .quick-open {
-  background: rgba(24, 26, 36, .9);
-  color: #f8f9fc;
-  box-shadow: 0 4px 12px -4px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 235, 120, .2), inset 0 0 0 1px rgba(255, 230, 0, .24);
-}
-html[data-variant="b"] .save-open[aria-pressed="true"],
-html[data-variant="b"] .compare-btn[aria-pressed="true"],
-html[data-variant="b"] .up[aria-pressed="true"],
-html[data-variant="b"] .filters [aria-pressed="true"],
-html[data-variant="b"] .seg button[aria-pressed="true"],
-html[data-variant="b"] .size-row input:checked + span {
-  background: var(--b-btn-volt-bg);
-  color: var(--b-on-volt);
-  box-shadow: 0 6px 18px -4px rgba(234, 179, 8, .62), inset 0 1px 0 rgba(255, 255, 255, .82);
-}
-html[data-variant="b"] .card:focus-within .compare-btn { opacity: 1; }
-html[data-variant="b"] .quick {
-  background: var(--b-chrome-bg);
-  border: 1px solid var(--b-chrome-rim);
-  box-shadow: 0 16px 36px -10px rgba(17, 19, 24, .32);
-  backdrop-filter: blur(18px) saturate(1.5);
-  -webkit-backdrop-filter: blur(18px) saturate(1.5);
-}
-html[data-variant="b"] .quick-sizes button {
-  background: var(--b-chrome-card);
-  box-shadow: inset 0 0 0 1px var(--b-chrome-edge), inset 0 1px 0 var(--b-chrome-rim);
-}
-html[data-variant="b"] .cat-circle {
-  box-shadow: 0 12px 26px -10px rgba(17, 19, 24, .25);
-}
-html[data-variant="b"] .filters button,
-html[data-variant="b"] .pills button,
-html[data-variant="b"] .pills a,
-html[data-variant="b"] .seg button,
-html[data-variant="b"] .up,
-html[data-variant="b"] .size-row span {
-  background: var(--b-chrome-card);
-  box-shadow: inset 0 0 0 1px var(--b-chrome-edge), inset 0 1px 0 var(--b-chrome-rim), 0 3px 8px -4px rgba(17, 19, 24, .12);
-}
-html[data-variant="b"] .combo {
-  background: var(--b-chrome-card);
-  box-shadow: inset 0 0 0 1.5px var(--b-chrome-edge), var(--b-chrome-shadow);
-}
-html[data-variant="b"] .combo:focus-within {
-  box-shadow: inset 0 0 0 2px #101218, 0 0 0 4px rgba(255, 230, 0, .48);
-}
-html[data-variant="b"][data-theme="dark"] .combo:focus-within {
-  box-shadow: inset 0 0 0 2px #ffe600, 0 0 0 4px rgba(255, 230, 0, .25);
-}
-
-/* ---------------------------------------------------------------- Modals, Drawers, Toasts & Chrome Footer */
-html[data-variant="b"] .panel,
-html[data-variant="b"] dialog.modal {
-  background: var(--b-chrome-bg);
-  border: 1px solid var(--b-chrome-rim);
-  box-shadow: 0 28px 68px -18px rgba(10, 12, 18, .48), inset 0 1px 0 var(--b-chrome-rim);
-  backdrop-filter: blur(22px) saturate(1.5);
-  -webkit-backdrop-filter: blur(22px) saturate(1.5);
-}
-html[data-variant="b"] .toast,
-html[data-variant="b"] .compare-tray {
-  background: linear-gradient(135deg var(--in-oklab), #101218, #24210b);
-  color: #fffef5;
-  border: 1px solid rgba(255, 230, 0, .42);
-  box-shadow: 0 16px 38px -10px rgba(10, 12, 18, .65), inset 0 1px 0 rgba(255, 235, 120, .2);
-}
-html[data-variant="b"][data-theme="dark"] .toast,
-html[data-variant="b"][data-theme="dark"] .compare-tray {
-  background: linear-gradient(135deg var(--in-oklab), #ffe600, #ffd400);
-  color: #101218;
-}
-html[data-variant="b"] .to-top {
-  background: var(--b-chrome-card);
-  border: 1px solid var(--b-chrome-edge);
-  box-shadow: var(--b-chrome-shadow);
-}
-html[data-variant="b"] .site-footer {
-  background: linear-gradient(160deg var(--in-oklab), #fffef6 0%, #fff49e 46%, #eceef5 100%);
-  border-color: #101218;
-  box-shadow: 0 0 0 3px #ffe600, 0 -18px 50px -18px rgba(234, 179, 8, .38), inset 0 1px 0 #ffffff;
-}
-html[data-variant="b"][data-theme="dark"] .site-footer {
-  background: linear-gradient(160deg var(--in-oklab), #1b190b 0%, #101218 100%);
-  box-shadow: 0 0 0 3px #ffe600, 0 -18px 50px -18px rgba(0, 0, 0, .8), inset 0 1px 0 rgba(255, 235, 120, .22);
-}
-
-/* ---------------------------------------------------------------- Accessibility & Reduced Motion Overrides */
-@media (prefers-reduced-motion: reduce) {
-  html[data-variant="b"] body::before,
-  html[data-variant="b"] body::after,
-  html[data-variant="b"] .btn-volt,
-  html[data-variant="b"] .on-wash,
-  html[data-variant="b"] .vote-frame,
-  html[data-variant="b"] .stage.is-here,
-  html[data-variant="b"] .b-ripple,
-  html[data-variant="b"] .is-pop {
-    animation: none !important;
-  }
-  html[data-variant="b"] .btn,
-  html[data-variant="b"] .stage,
-  html[data-variant="b"] .card-media {
-    transition: background-color .15s ease, color .15s ease !important;
-    transform: none !important;
-  }
-}
+  box-shadow: 0 8px 24px -6px rgba(31, 28, 24, .2), 0 1px 3px rgba(31, 28, 24, .08);
+}
+html[data-variant="b"][data-theme="dark"] .ab-dock { background: rgba(30, 27, 22, .94); border-color: var(--line); }
+html[data-variant="b"] :is(.ab-opt, .ab-min, .ab-expand):hover { background: var(--wash); }
+html[data-variant="b"] .ab-opt[aria-pressed="true"] { background: var(--action); color: var(--on-action); box-shadow: none; }
 
 @media (forced-colors: active) {
-  html[data-variant="b"] body::before,
-  html[data-variant="b"] body::after,
-  html[data-variant="b"] .btn::before {
-    display: none !important;
-  }
-  html[data-variant="b"] .btn,
-  html[data-variant="b"] .btn-volt,
-  html[data-variant="b"] .btn-ghost,
-  html[data-variant="b"] .surface,
-  html[data-variant="b"] .card-media,
-  html[data-variant="b"] .stage,
-  html[data-variant="b"] .ab-dock {
-    background: Canvas !important;
-    color: CanvasText !important;
-    border: 1px solid CanvasText !important;
-    box-shadow: none !important;
-  }
-  html[data-variant="b"] .ab-opt[aria-pressed="true"],
-  html[data-variant="b"] .btn-volt {
-    border: 2px solid Highlight !important;
-  }
+  html[data-variant="b"] .ab-opt[aria-pressed="true"] { border: 2px solid Highlight !important; }
 }
 
 .guest{background:#303030;color:#fff;font-size:14px}.guest .wrap{display:flex;justify-content:center;align-items:center;gap:8px 16px;min-height:44px}.guest p{margin:0}.guest a{color:#c2e7ff;font-weight:700;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px}.guest-note{margin:0 0 16px;padding:12px 16px;background:var(--tonal);color:var(--on-tonal);border-radius:var(--r-sm,12px);font-size:15px}@media(max-width:420px){.guest span{display:none}}
@@ -4301,14 +3562,14 @@ window.TCS_ROUNDS = (function () {
 
 },
 "ab": function (location, history, navigator) {
-/* A/B testing router, switcher dock, and dynamic Site B chrome button physics. */
+/* A/B testing router and switcher dock. Site B ("Shop Sign") is Site A plus the 2026-12-10 brand-kit
+   review: its look lives in site-b.css; here it only swaps the browser-tab icon for the small mark. */
 (function () {
   var VAR_KEY = 'tcs-ab-variant';
   var MODE_KEY = 'tcs-ab-mode';
   var COLLAPSE_KEY = 'tcs-ab-dock-min';
-  var BTN_SEL = '.btn, .up, .filters button, .seg button, .quick-sizes button, .takedown-btn, .compare-btn, .save-open, .quick-open, .nav a, .subnav a, .stage, .size-row span';
-  var RIPPLE_SEL = '.btn, .up, .filters button, .seg button, .quick-sizes button';
-  var POP_SEL = '.save-open, [data-cmp], [data-up], #add, #sb-add, [data-add]';
+  var ICON_B = 'assets/brand/mark-b.svg';
+  var TOUCH_B = 'assets/brand/apple-touch-b-180.png';
 
   function readCookie(name) {
     try {
@@ -4380,8 +3641,23 @@ window.TCS_ROUNDS = (function () {
     var mc = document.querySelector('meta[name="theme-color"]');
     if (!mc) return;
     var dark = document.documentElement.getAttribute('data-theme') === 'dark';
-    if (state.variant === 'b') mc.setAttribute('content', dark ? '#141207' : '#ffe600');
+    if (state.variant === 'b') mc.setAttribute('content', dark ? '#15130f' : '#fffdf8');
     else mc.setAttribute('content', dark ? '#1e1f20' : '#c2e7ff');
+  }
+
+  /* Site B uses the small mark in the browser tab and on the home screen; Site A keeps the full logo. */
+  function syncIcons() {
+    document.querySelectorAll('link[rel~="icon"], link[rel="apple-touch-icon"]').forEach(function (l) {
+      if (!l.hasAttribute('data-a-href')) l.setAttribute('data-a-href', l.getAttribute('href'));
+      var touch = l.getAttribute('rel') === 'apple-touch-icon';
+      if (state.variant === 'b') {
+        l.setAttribute('href', touch ? TOUCH_B : ICON_B);
+        if (!touch) l.setAttribute('type', 'image/svg+xml');
+      } else {
+        l.setAttribute('href', l.getAttribute('data-a-href'));
+        if (!touch) l.setAttribute('type', 'image/png');
+      }
+    });
   }
 
   function applyVariant(next, mode, notify) {
@@ -4392,6 +3668,7 @@ window.TCS_ROUNDS = (function () {
     writeCookie('tcs_ab', state.variant);
     document.documentElement.setAttribute('data-variant', state.variant);
     syncThemeColor();
+    syncIcons();
     try {
       var qs = new URLSearchParams(location.search || '');
       if (qs.has('variant') || qs.has('ab')) {
@@ -4438,7 +3715,7 @@ window.TCS_ROUNDS = (function () {
       sw.setAttribute('aria-checked', String(isB));
       sw.setAttribute('data-active', state.variant);
       sw.setAttribute('aria-label', (isB ? 'Site B active. Switch to Site A' : 'Site A active. Switch to Site B'));
-      sw.setAttribute('title', isB ? 'Viewing Site B (Chrome) — click for Site A' : 'Viewing Site A (Original) — click for Site B');
+      sw.setAttribute('title', isB ? 'Viewing Site B (Shop Sign) — click for Site A' : 'Viewing Site A (Original) — click for Site B');
     });
   }
 
@@ -4478,7 +3755,7 @@ window.TCS_ROUNDS = (function () {
         '<div class="ab-expanded">' +
           '<span class="ab-badge" title="Active A/B test variant">A/B</span>' +
           '<button type="button" class="ab-opt" data-ab-set="a" aria-pressed="false" aria-label="Switch to Site A (original look)">Site A</button>' +
-          '<button type="button" class="ab-opt" data-ab-set="b" aria-pressed="false" aria-label="Switch to Site B (dynamic gradient chrome look)">Site B</button>' +
+          '<button type="button" class="ab-opt" data-ab-set="b" aria-pressed="false" aria-label="Switch to Site B (warm Shop Sign look)">Site B</button>' +
           '<button type="button" class="ab-opt ab-roll" data-ab-roll aria-pressed="false" title="Randomize 50/50 split assignment">50/50</button>' +
           '<a class="ab-opt ab-stats" href="analytics.html#ab-test" title="View A/B test comparison metrics">Data</a>' +
           '<button type="button" class="ab-min" data-ab-min aria-label="Minimize A/B switcher" title="Minimize">×</button>' +
@@ -4495,7 +3772,7 @@ window.TCS_ROUNDS = (function () {
       wrap.setAttribute('aria-label', 'A/B Site Version');
       wrap.innerHTML =
         '<button class="btn btn-ghost btn-sm" type="button" data-ab-set="a" aria-pressed="false">Site A</button>' +
-        '<button class="btn btn-ghost btn-sm" type="button" data-ab-set="b" aria-pressed="false">Site B (Chrome)</button>';
+        '<button class="btn btn-ghost btn-sm" type="button" data-ab-set="b" aria-pressed="false">Site B (Shop Sign)</button>';
       moreRow.parentNode.insertBefore(wrap, moreRow.nextSibling);
     }
     syncDock();
@@ -4503,97 +3780,22 @@ window.TCS_ROUNDS = (function () {
     syncSwitch();
   }
 
-  function reducedMotion() {
-    return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  }
-
-  function spawnRipple(target, clientX, clientY) {
-    if (state.variant !== 'b' || reducedMotion()) return;
-    if (!target || target.disabled) return;
-    var rect = target.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
-    var size = Math.max(rect.width, rect.height) * 1.45;
-    var x = clientX ? (clientX - rect.left) : (rect.width / 2);
-    var y = clientY ? (clientY - rect.top) : (rect.height / 2);
-    var old = target.querySelectorAll('.b-ripple');
-    if (old.length > 2) old[0].remove();
-    var r = document.createElement('i');
-    r.className = 'b-ripple';
-    r.setAttribute('aria-hidden', 'true');
-    r.style.width = size + 'px';
-    r.style.height = size + 'px';
-    r.style.left = (x - size / 2) + 'px';
-    r.style.top = (y - size / 2) + 'px';
-    target.appendChild(r);
-    var clean = function () { if (r.parentNode) r.parentNode.removeChild(r); };
-    var hasAnim = r.getAnimations && r.getAnimations().length > 0;
-    if (hasAnim) {
-      r.addEventListener('animationend', clean, { once: true });
-      setTimeout(clean, 650);
-    } else {
-      setTimeout(clean, 50);
-    }
-  }
-
-  function pulseAction(target) {
-    if (state.variant !== 'b' || reducedMotion() || !target) return;
-    target.classList.remove('is-pop');
-    void target.offsetWidth;
-    target.classList.add('is-pop');
-    setTimeout(function () { target.classList.remove('is-pop'); }, 440);
-  }
-
   function wireInteractions() {
     if (window.__tcsAbCleanup) window.__tcsAbCleanup();
-
-    var rafId = 0;
-    var pendingEvt = null;
-    var lastEl = null;
-
-    function onMove(e) {
-      if (state.variant !== 'b' || e.pointerType !== 'mouse' || reducedMotion()) return;
-      var el = e.target && e.target.closest ? e.target.closest(BTN_SEL) : null;
-      if (!el) {
-        if (lastEl) { lastEl.style.removeProperty('--b-mx'); lastEl.style.removeProperty('--b-my'); lastEl = null; }
-        return;
-      }
-      pendingEvt = { el: el, x: e.clientX, y: e.clientY };
-      if (rafId) return;
-      rafId = requestAnimationFrame(function () {
-        rafId = 0;
-        if (!pendingEvt) return;
-        var cur = pendingEvt.el;
-        if (lastEl && lastEl !== cur) { lastEl.style.removeProperty('--b-mx'); lastEl.style.removeProperty('--b-my'); }
-        lastEl = cur;
-        var rect = cur.getBoundingClientRect();
-        if (rect.width > 0 && rect.height > 0) {
-          var px = Math.max(0, Math.min(100, ((pendingEvt.x - rect.left) / rect.width) * 100));
-          var py = Math.max(0, Math.min(100, ((pendingEvt.y - rect.top) / rect.height) * 100));
-          cur.style.setProperty('--b-mx', px.toFixed(1) + '%');
-          cur.style.setProperty('--b-my', py.toFixed(1) + '%');
-        }
-      });
-    }
-
-    function onDown(e) {
-      if (e.button && e.button !== 0) return;
-      var btn = e.target && e.target.closest ? e.target.closest(RIPPLE_SEL) : null;
-      if (btn) spawnRipple(btn, e.clientX, e.clientY);
-    }
 
     function onClick(e) {
       var swBtn = e.target && e.target.closest ? e.target.closest('[data-ab-toggle]') : null;
       if (swBtn) {
         var toggled = state.variant === 'b' ? 'a' : 'b';
         applyVariant(toggled, 'pinned', true);
-        if (window.TCS && TCS.toast) TCS.toast(toggled === 'b' ? 'Switched to Site B (Liquid Chrome).' : 'Switched to Site A (Original).');
+        if (window.TCS && TCS.toast) TCS.toast(toggled === 'b' ? 'Switched to Site B (Shop Sign).' : 'Switched to Site A (Original).');
         return;
       }
       var setBtn = e.target && e.target.closest ? e.target.closest('[data-ab-set]') : null;
       if (setBtn) {
         var next = setBtn.getAttribute('data-ab-set');
         applyVariant(next, 'pinned', true);
-        if (window.TCS && TCS.toast) TCS.toast(next === 'b' ? 'Switched to Site B (Liquid Chrome).' : 'Switched to Site A (Original).');
+        if (window.TCS && TCS.toast) TCS.toast(next === 'b' ? 'Switched to Site B (Shop Sign).' : 'Switched to Site A (Original).');
         return;
       }
       var rollBtn = e.target && e.target.closest ? e.target.closest('[data-ab-roll]') : null;
@@ -4613,22 +3815,12 @@ window.TCS_ROUNDS = (function () {
         syncDock();
         return;
       }
-      var popEl = e.target && e.target.closest ? e.target.closest(POP_SEL) : null;
-      if (popEl) pulseAction(popEl);
-      if (e.detail === 0) {
-        var kBtn = e.target && e.target.closest ? e.target.closest(RIPPLE_SEL) : null;
-        if (kBtn) spawnRipple(kBtn, 0, 0);
-      }
     }
 
-    document.addEventListener('pointermove', onMove, { passive: true });
-    document.addEventListener('pointerdown', onDown, { passive: true });
     document.addEventListener('click', onClick);
     document.addEventListener('tcs:theme', syncThemeColor);
 
     window.__tcsAbCleanup = function () {
-      document.removeEventListener('pointermove', onMove, { passive: true });
-      document.removeEventListener('pointerdown', onDown, { passive: true });
       document.removeEventListener('click', onClick);
       document.removeEventListener('tcs:theme', syncThemeColor);
     };
@@ -5588,7 +4780,7 @@ window.TCS_ROUNDS = (function () {
       var abSection =
         '<div class="hm-studio surface" id="ab-test" style="margin-top:20px">' +
           '<div class="hm-head">' +
-            '<div><h3 style="margin:0 0 4px">A/B Experiment: Site A (Original) vs Site B (Liquid Chrome)</h3>' +
+            '<div><h3 style="margin:0 0 4px">A/B Experiment: Site A (Original) vs Site B (Shop Sign)</h3>' +
             '<p class="fineprint" style="margin:0">50/50 split test comparison across sessions, button clicks, voting engagement, bag adds, dwell, and Web Vitals.</p></div>' +
             '<div class="btn-row">' +
               '<a class="btn btn-sm ' + (curV === 'a' ? 'btn-volt' : 'btn-ghost') + '" href="index.html?variant=a">Open Site A</a>' +
@@ -5596,7 +4788,7 @@ window.TCS_ROUNDS = (function () {
               '<a class="btn btn-sm btn-ghost" href="index.html?variant=split">Re-roll 50/50</a>' +
             '</div>' +
           '</div>' +
-          '<div class="table-wrap"><table class="table"><thead><tr><th>Metric</th><th>Site A (Original Tonal)</th><th>Site B (Dynamic Chrome)</th><th>Delta (B vs A)</th></tr></thead><tbody>' +
+          '<div class="table-wrap"><table class="table"><thead><tr><th>Metric</th><th>Site A (Original Tonal)</th><th>Site B (Shop Sign)</th><th>Delta (B vs A)</th></tr></thead><tbody>' +
             [
               ['Sessions', N(abA.sessions || 0), N(abB.sessions || 0), (abB.sessions || 0) - (abA.sessions || 0)],
               ['Pageviews', N(abA.pageviews || 0), N(abB.pageviews || 0), (abB.pageviews || 0) - (abA.pageviews || 0)],

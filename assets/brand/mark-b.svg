@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="The Chips Store">
+  <title>The Chips Store (small mark, Site B)</title>
+  <defs>
+    <clipPath id="awn"><path d="M13 7h38l6 15H7z"/></clipPath>
+  </defs>
+  <!-- navy sign with gold rim, the logo's pill in miniature -->
+  <rect x="6" y="27" width="52" height="30" rx="15" fill="#1B457C" stroke="#DEB043" stroke-width="3.5"/>
+  <rect x="12.5" y="33.5" width="39" height="17" rx="8.5" fill="none" stroke="#DEB043" stroke-width="1.5" opacity=".9"/>
+  <!-- red and white awning -->
+  <g clip-path="url(#awn)">
+    <rect x="0" y="0" width="64" height="24" fill="#FFFFFF"/>
+    <path d="M7 0h10v24H7zM27 0h10v24H27zM47 0h10v24H47z" fill="#C92421"/>
+  </g>
+  <path d="M7 22a5 5 0 0 0 10 0z M27 22a5 5 0 0 0 10 0z M47 22a5 5 0 0 0 10 0z" fill="#C92421"/>
+  <path d="M17 22a5 5 0 0 0 10 0z M37 22a5 5 0 0 0 10 0z" fill="#FFFFFF"/>
+  <path d="M13 7h38l6 15a5 5 0 0 1-10 0a5 5 0 0 1-10 0a5 5 0 0 1-10 0a5 5 0 0 1-10 0a5 5 0 0 1-10 0z" fill="none" stroke="#1B457C" stroke-width="2" stroke-linejoin="round"/>
+</svg>
